@@ -5,17 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RAPINA HUB | CENTRAL GX</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             background-color: #12131a;
             color: #ffffff;
             font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
         }
 
         header {
             text-align: center;
-            padding: 50px 20px 30px 20px;
+            padding: 50px 20px 30px;
             background-color: #090a0d;
             border-bottom: 2px solid #222533;
         }
@@ -50,7 +54,6 @@
             flex-wrap: wrap;
             border-bottom: 1px solid #1c1e29;
             font-size: 0.85rem;
-            letter-spacing: 1px;
         }
 
         .status-item {
@@ -85,6 +88,7 @@
             gap: 15px;
             margin-top: 30px;
             margin-bottom: 20px;
+            flex-wrap: wrap;
         }
 
         .btn-filter {
@@ -95,9 +99,8 @@
             font-weight: bold;
             text-transform: uppercase;
             font-size: 0.85rem;
-            letter-spacing: 1px;
-            border-radius: 4px;
             cursor: pointer;
+            border-radius: 4px;
             transition: all 0.3s ease;
         }
 
@@ -114,14 +117,12 @@
 
         .section-title {
             font-size: 1.4rem;
-            margin-top: 60px;
+            margin-top: 40px;
             margin-bottom: 30px;
             padding: 12px 25px;
             display: inline-block;
             border-radius: 4px;
             font-weight: bold;
-            letter-spacing: 1px;
-            transition: all 0.4s ease;
         }
 
         .title-mobile {
@@ -153,7 +154,6 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
-            transition: all 0.4s ease;
         }
 
         .card-gx {
@@ -161,48 +161,86 @@
             border-radius: 8px;
             padding: 25px;
             border: 2px solid #222533;
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
         }
 
         .card-gx h3 {
-            margin-top: 0;
             font-size: 1.4rem;
             margin-bottom: 12px;
-            transition: color 0.3s, text-shadow 0.3s;
+            margin-top: 0;
         }
 
         .card-gx p {
-            line-height: 1.5;
             font-size: 0.95rem;
+            line-height: 1.5;
             margin: 0;
-            transition: color 0.3s;
         }
 
-        .pc-card h3, .pc-card p {
-            background-color: #000000;
-            padding: 8px 12px;
-            border-radius: 4px;
-            display: block;
-        }
-
-        .btn-download-neon {
+        .btn-download {
             display: block;
             text-align: center;
             text-decoration: none;
             font-weight: bold;
             font-size: 0.9rem;
-            letter-spacing: 2px;
             text-transform: uppercase;
             padding: 12px;
+            margin-top: 15px;
             border-radius: 4px;
             background: #050508;
             border: 1px solid #222;
             color: #666;
             transition: all 0.3s ease;
-            margin-top: 15px;
+        }
+
+        .card-genshin:hover {
+            transform: translateY(-5px);
+            border-color: #4ae2df;
+            background-color: #0c2b2a;
+            box-shadow: 0 0 25px rgba(74, 226, 223, 0.3);
+            color: #4ae2df;
+        }
+
+        .card-wildrift:hover {
+            transform: translateY(-5px);
+            border-color: #c8aa6e;
+            background-color: #241e14;
+            box-shadow: 0 0 25px rgba(200, 170, 110, 0.3);
+            color: #c8aa6e;
+        }
+
+        .card-cod:hover {
+            transform: translateY(-5px);
+            border-color: #f3a41d;
+            background-color: #2b1d05;
+            box-shadow: 0 0 25px rgba(243, 164, 29, 0.3);
+            color: #f3a41d;
+        }
+
+        .card-elden:hover {
+            transform: translateY(-5px);
+            border-color: #e5c060;
+            background-color: #292211;
+            box-shadow: 0 0 25px rgba(229, 192, 96, 0.3);
+            color: #e5c060;
+        }
+
+        .card-valorant:hover {
+            transform: translateY(-5px);
+            border-color: #ff4655;
+            background-color: #2d0b0f;
+            box-shadow: 0 0 25px rgba(255, 70, 85, 0.4);
+            color: #ff4655;
+        }
+
+        .card-cyberpunk:hover {
+            transform: translateY(-5px);
+            border-color: #fcee0a;
+            background-color: #2b2902;
+            box-shadow: 0 0 25px rgba(252, 238, 10, 0.3);
+            color: #fcee0a;
         }
 
         .news-card {
@@ -210,13 +248,11 @@
             padding: 20px;
             border-radius: 6px;
             transition: all 0.4s ease;
-            position: relative;
         }
 
         .news-card span {
             font-size: 0.75rem;
             font-weight: bold;
-            letter-spacing: 2px;
             display: inline-block;
             margin-bottom: 8px;
             padding: 2px 8px;
@@ -228,7 +264,6 @@
             margin: 5px 0;
             font-size: 1.15rem;
             color: #ffffff;
-            transition: color 0.3s;
         }
 
         .news-card p {
@@ -239,53 +274,32 @@
 
         .news-vlr {
             border: 2px solid #ff4655;
-            box-shadow: inset 0 0 10px rgba(255, 70, 85, 0.1);
-        }
-
-        .news-vlr span {
-            color: #ff4655;
-            border: 1px solid rgba(255, 70, 85, 0.3);
         }
 
         .news-vlr:hover {
             background-color: #260517;
             border-color: #b026ff;
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 0 25px rgba(176, 38, 255, 0.4);
+            transform: translateY(-5px);
         }
 
         .news-eld {
             border: 2px solid #fcee0a;
-            box-shadow: inset 0 0 10px rgba(252, 238, 10, 0.1);
-        }
-
-        .news-eld span {
-            color: #fcee0a;
-            border: 1px solid rgba(252, 238, 10, 0.3);
         }
 
         .news-eld:hover {
             background-color: #2b1102;
             border-color: #ff6c00;
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 0 25px rgba(255, 108, 0, 0.4);
+            transform: translateY(-5px);
         }
 
         .news-wr {
             border: 2px solid #00f2fe;
-            box-shadow: inset 0 0 10px rgba(0, 242, 254, 0.1);
-        }
-
-        .news-wr span {
-            color: #00f2fe;
-            border: 1px solid rgba(0, 242, 254, 0.3);
         }
 
         .news-wr:hover {
             background-color: #032111;
             border-color: #39e346;
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 0 25px rgba(57, 227, 70, 0.4);
+            transform: translateY(-5px);
         }
 
         .social-card {
@@ -294,26 +308,20 @@
             text-align: center;
             padding: 20px;
             border-radius: 6px;
-            transition: all 0.3s ease;
             text-decoration: none;
             display: block;
-            position: relative;
+            transition: all 0.3s ease;
         }
 
         .social-card h4 {
-            margin: 0;
             font-size: 1.2rem;
-            transition: color 0.3s;
+            margin: 0;
         }
 
         .social-card p {
             font-size: 0.8rem;
             color: #8e92a5;
             margin: 5px 0 0 0;
-        }
-
-        .social-discord h4 {
-            color: #5865F2;
         }
 
         .social-discord:hover {
@@ -323,8 +331,8 @@
             transform: translateY(-3px);
         }
 
-        .social-youtube h4 {
-            color: #ff0000;
+        .social-discord h4 {
+            color: #5865F2;
         }
 
         .social-youtube:hover {
@@ -334,8 +342,8 @@
             transform: translateY(-3px);
         }
 
-        .social-twitch h4 {
-            color: #9146FF;
+        .social-youtube h4 {
+            color: #ff0000;
         }
 
         .social-twitch:hover {
@@ -345,22 +353,12 @@
             transform: translateY(-3px);
         }
 
-        .live-pulse {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 8px;
-            height: 8px;
-            background-color: #9146FF;
-            border-radius: 50%;
-            box-shadow: 0 0 0 0 rgba(145, 70, 255, 0.7);
-            animation: pulseTwitch 1.6s infinite;
+        .social-twitch h4 {
+            color: #9146FF;
         }
 
-        @keyframes pulseTwitch {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(145, 70, 255, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(145, 70, 255, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(145, 70, 255, 0); }
+        .hidden {
+            display: none;
         }
 
         footer {
@@ -373,81 +371,10 @@
             color: #53576b;
         }
 
-        footer p {
-            margin: 5px 0;
-        }
-
         footer .footer-brand {
             color: #00f2fe;
             font-weight: bold;
-            letter-spacing: 1px;
             margin-bottom: 15px;
-        }
-
-        .card-genshin:hover {
-            transform: translateY(-5px);
-            border-color: #4ae2df;
-            background-color: #0c2b2a;
-            box-shadow: 0 0 25px rgba(74, 226, 223, 0.3);
-        }
-
-        .card-genshin:hover h3, .card-genshin:hover p {
-            color: #4ae2df;
-        }
-
-        .card-wildrift:hover {
-            transform: translateY(-5px);
-            border-color: #c8aa6e;
-            background-color: #241e14;
-            box-shadow: 0 0 25px rgba(200, 170, 110, 0.3);
-        }
-
-        .card-wildrift:hover h3, .card-wildrift:hover p {
-            color: #c8aa6e;
-        }
-
-        .card-cod:hover {
-            transform: translateY(-5px);
-            border-color: #f3a41d;
-            background-color: #2b1d05;
-            box-shadow: 0 0 25px rgba(243, 164, 29, 0.3);
-        }
-
-        .card-cod:hover h3, .card-cod:hover p {
-            color: #f3a41d;
-        }
-
-        .card-elden:hover {
-            transform: translateY(-5px);
-            border-color: #e5c060;
-            background-color: #292211;
-            box-shadow: 0 0 25px rgba(229, 192, 96, 0.3);
-        }
-
-        .card-elden:hover h3, .card-elden:hover p {
-            color: #e5c060;
-        }
-
-        .card-valorant:hover {
-            transform: translateY(-5px);
-            border-color: #ff4655;
-            background-color: #2d0b0f;
-            box-shadow: 0 0 25px rgba(255, 70, 85, 0.4);
-        }
-
-        .card-valorant:hover h3, .card-valorant:hover p {
-            color: #ff4655;
-        }
-
-        .card-cyberpunk:hover {
-            transform: translateY(-5px);
-            border-color: #fcee0a;
-            background-color: #2b2902;
-            box-shadow: 0 0 25px rgba(252, 238, 10, 0.3);
-        }
-
-        .card-cyberpunk:hover h3, .card-cyberpunk:hover p {
-            color: #fcee0a;
         }
     </style>
 </head>
@@ -466,14 +393,14 @@
         
         <div class="filter-container">
             <button class="btn-filter active" data-filter="all">Ver Tudo</button>
-            <button class="btn-filter" data-filter="pc">Plataforma PC</button>
-            <button class="btn-filter" data-filter="mobile">Plataforma Mobile</button>
+            <button class="btn-filter" data-filter="mobile">Mobile</button>
+            <button class="btn-filter" data-filter="pc">PC</button>
         </div>
     </header>
 
     <div class="container">
         
-        <div id="sec-mobile" class="filter-section">
+        <div id="sec-mobile">
             <div class="section-title title-mobile">TOP 3 JOGOS DE CELULAR</div>
             <div class="grid">
                 <div class="card-gx card-genshin">
@@ -481,48 +408,48 @@
                         <h3>1. Genshin Impact</h3>
                         <p>RPG de ação de mundo aberto impressionante, com gráficos de console direto na tela do seu celular.</p>
                     </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.miHoYo.GenshinImpact" target="_blank" class="btn-download-neon">⚡ Baixar (+2.4k hoje)</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.miHoYo.GenshinImpact" target="_blank" class="btn-download">⚡ Baixar</a>
                 </div>
                 <div class="card-gx card-wildrift">
                     <div>
                         <h3>2. Wild Rift</h3>
                         <p>O League of Legends oficial adaptado para mobile. Muito competitivo, rápido e com comandos precisos.</p>
                     </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.riotgames.league.wildrift" target="_blank" class="btn-download-neon">⚡ Baixar (+4.1k hoje)</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.riotgames.league.wildrift" target="_blank" class="btn-download">⚡ Baixar</a>
                 </div>
                 <div class="card-gx card-cod">
                     <div>
                         <h3>3. COD: Mobile</h3>
                         <p>A experiência definitiva de tiro em primeira pessoa para celular. Modos clássicos e Battle Royale.</p>
                     </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter" target="_blank" class="btn-download-neon">⚡ Baixar (+1.8k hoje)</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter" target="_blank" class="btn-download">⚡ Baixar</a>
                 </div>
             </div>
         </div>
 
-        <div id="sec-pc" class="filter-section">
+        <div id="sec-pc">
             <div class="section-title title-pc">TOP 3 JOGOS DE PC</div>
             <div class="grid">
-                <div class="card-gx card-elden pc-card">
+                <div class="card-gx card-elden">
                     <div>
                         <h3>1. Elden Ring</h3>
                         <p>O melhor RPG de mundo aberto dos últimos anos. Extremamente desafiador e com uma ambientação fantástica.</p>
                     </div>
-                    <a href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" class="btn-download-neon">⚡ Download (+932 hoje)</a>
+                    <a href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" class="btn-download">⚡ Download</a>
                 </div>
-                <div class="card-gx card-valorant pc-card">
+                <div class="card-gx card-valorant">
                     <div>
                         <h3>2. Valorant</h3>
-                        <p>FPS tático competitivo da Riot Games. Focado em precisão de tiro e no uso estratégico de habilidades.</p>
+                        <p>FPS tático competitivo da Riot Games. Focado em precisão de tiro e uso estratégico de habilidades.</p>
                     </div>
-                    <a href="https://playvalorant.com/" target="_blank" class="btn-download-neon">⚡ Download (+3.7k hoje)</a>
+                    <a href="https://playvalorant.com/" target="_blank" class="btn-download">⚡ Download</a>
                 </div>
-                <div class="card-gx card-cyberpunk pc-card">
+                <div class="card-gx card-cyberpunk">
                     <div>
                         <h3>3. Cyberpunk 2077</h3>
                         <p>Uma imersão visual e narrativa incrível dentro de Night City. Gráficos de última geração rodando no PC.</p>
                     </div>
-                    <a href="https://www.cyberpunk.net/" target="_blank" class="btn-download-neon">⚡ Download (+540 hoje)</a>
+                    <a href="https://www.cyberpunk.net/" target="_blank" class="btn-download">⚡ Download</a>
                 </div>
             </div>
         </div>
@@ -531,18 +458,18 @@
         <div class="grid">
             <div class="news-card news-vlr">
                 <span>#PATCH-NOTE</span>
-                <h4>Valorant recebe novo Agente tático na próxima semana</h4>
-                <p>Habilidades prometem quebrar a meta atual do jogo competitivamente com mecânicas de teletransporte cego.</p>
+                <h4>Valorant recebe novo Agente</h4>
+                <p>Novo agente tático com mecânicas inovadoras chegando na próxima semana.</p>
             </div>
             <div class="news-card news-eld">
                 <span>#DLC-DROP</span>
-                <h4>Elden Ring quebra recorde mundial de vendas simultâneas</h4>
-                <p>A nova expansão massiva de mapa segue sendo aclamada como um dos maiores eventos da história recente dos RPGs.</p>
+                <h4>Elden Ring quebrando recordes</h4>
+                <p>A nova expansão massiva é aclamada como um dos maiores eventos dos RPGs.</p>
             </div>
             <div class="news-card news-wr">
                 <span>#ESPORTS</span>
-                <h4>Wild Rift anuncia campeonato mundial oficial no Brasil</h4>
-                <p>As qualificatórias presenciais começam no próximo mês em São Paulo com uma premia��ão milionária histórica.</p>
+                <h4>Wild Rift campeonato no Brasil</h4>
+                <p>Qualificatórias presenciais começam em São Paulo com premiação milionária.</p>
             </div>
         </div>
 
@@ -557,7 +484,6 @@
                 <p>Gameplays e Reviews</p>
             </a>
             <a href="https://twitch.tv" target="_blank" class="social-card social-twitch">
-                <div class="live-pulse"></div>
                 <h4>🔮 TWITCH</h4>
                 <p>Lives diárias do Squad</p>
             </a>
@@ -568,13 +494,13 @@
     <footer>
         <div class="footer-brand">RAPINA HUB GX © 2026</div>
         <p>A toca definitiva para monitoramento de dados, downloads e estatísticas gamers.</p>
-        <p style="font-size: 0.75rem; margin-top: 20px; color: #3b3e4f;">Desenvolvido sob o radar do predador da agência IA Money & Co. Todos os direitos reservados.</p>
+        <p style="font-size: 0.75rem; margin-top: 20px;">Desenvolvido sob o radar do predador.</p>
     </footer>
 
     <script>
         const buttons = document.querySelectorAll('.btn-filter');
-        const secPc = document.getElementById('sec-pc');
         const secMobile = document.getElementById('sec-mobile');
+        const secPc = document.getElementById('sec-pc');
 
         buttons.forEach(button => {
             button.addEventListener('click', () => {
@@ -583,15 +509,15 @@
                 
                 const filter = button.getAttribute('data-filter');
                 
-                if(filter === 'pc') {
-                    secPc.style.display = 'block';
-                    secMobile.style.display = 'none';
-                } else if(filter === 'mobile') {
-                    secPc.style.display = 'none';
-                    secMobile.style.display = 'block';
+                if(filter === 'mobile') {
+                    secMobile.classList.remove('hidden');
+                    secPc.classList.add('hidden');
+                } else if(filter === 'pc') {
+                    secMobile.classList.add('hidden');
+                    secPc.classList.remove('hidden');
                 } else {
-                    secPc.style.display = 'block';
-                    secMobile.style.display = 'block';
+                    secMobile.classList.remove('hidden');
+                    secPc.classList.remove('hidden');
                 }
             });
         });
