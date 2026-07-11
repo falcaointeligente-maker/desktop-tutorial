@@ -3,524 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAPINA HUB | CENTRAL GX</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: #12131a;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-        }
-
-        header {
-            text-align: center;
-            padding: 50px 20px 30px;
-            background-color: #090a0d;
-            border-bottom: 2px solid #222533;
-        }
-
-        header h1 {
-            font-size: 3.5rem;
-            margin: 0;
-            color: #00f2fe;
-            text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
-            letter-spacing: 2px;
-        }
-
-        header h1 span {
-            color: #ff4655;
-            text-shadow: 0 0 15px rgba(255, 70, 85, 0.3);
-        }
-
-        header p {
-            color: #4ae2df;
-            margin-top: 10px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .server-status-bar {
-            background-color: #0d0e12;
-            padding: 12px;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            border-bottom: 1px solid #1c1e29;
-            font-size: 0.85rem;
-        }
-
-        .status-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #8e92a5;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #39e346;
-            box-shadow: 0 0 8px #39e346;
-        }
-
-        .status-ping {
-            color: #4ae2df;
-            font-weight: bold;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .filter-container {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .btn-filter {
-            background: #0d0e12;
-            border: 2px solid #222533;
-            color: #8e92a5;
-            padding: 10px 20px;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-filter.active {
-            border-color: #fcee0a;
-            color: #fcee0a;
-            box-shadow: 0 0 15px rgba(252, 238, 10, 0.3);
-        }
-
-        .btn-filter:hover {
-            background: #1a1c24;
-            color: #fff;
-        }
-
-        .section-title {
-            font-size: 1.4rem;
-            margin-top: 40px;
-            margin-bottom: 30px;
-            padding: 12px 25px;
-            display: inline-block;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-
-        .title-mobile {
-            background-color: #4ae2df;
-            color: #090a0d;
-            box-shadow: 0 0 20px rgba(74, 226, 223, 0.3);
-        }
-
-        .title-pc {
-            background-color: #ff4655;
-            color: #ffffff;
-            box-shadow: 0 0 20px rgba(255, 70, 85, 0.3);
-        }
-
-        .title-news {
-            background-color: #fcee0a;
-            color: #000;
-            box-shadow: 0 0 25px rgba(252, 238, 10, 0.4);
-            font-weight: 900;
-        }
-
-        .title-social {
-            background-color: #00f2fe;
-            color: #000;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .card-gx {
-            background-color: #1a1c24;
-            border-radius: 8px;
-            padding: 25px;
-            border: 2px solid #222533;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-        }
-
-        .card-gx h3 {
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-            margin-top: 0;
-        }
-
-        .card-gx p {
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        .btn-download {
-            display: block;
-            text-align: center;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            padding: 12px;
-            margin-top: 15px;
-            border-radius: 4px;
-            background: #050508;
-            border: 1px solid #222;
-            color: #666;
-            transition: all 0.3s ease;
-        }
-
-        .card-genshin:hover {
-            transform: translateY(-5px);
-            border-color: #4ae2df;
-            background-color: #0c2b2a;
-            box-shadow: 0 0 25px rgba(74, 226, 223, 0.3);
-            color: #4ae2df;
-        }
-
-        .card-wildrift:hover {
-            transform: translateY(-5px);
-            border-color: #c8aa6e;
-            background-color: #241e14;
-            box-shadow: 0 0 25px rgba(200, 170, 110, 0.3);
-            color: #c8aa6e;
-        }
-
-        .card-cod:hover {
-            transform: translateY(-5px);
-            border-color: #f3a41d;
-            background-color: #2b1d05;
-            box-shadow: 0 0 25px rgba(243, 164, 29, 0.3);
-            color: #f3a41d;
-        }
-
-        .card-elden:hover {
-            transform: translateY(-5px);
-            border-color: #e5c060;
-            background-color: #292211;
-            box-shadow: 0 0 25px rgba(229, 192, 96, 0.3);
-            color: #e5c060;
-        }
-
-        .card-valorant:hover {
-            transform: translateY(-5px);
-            border-color: #ff4655;
-            background-color: #2d0b0f;
-            box-shadow: 0 0 25px rgba(255, 70, 85, 0.4);
-            color: #ff4655;
-        }
-
-        .card-cyberpunk:hover {
-            transform: translateY(-5px);
-            border-color: #fcee0a;
-            background-color: #2b2902;
-            box-shadow: 0 0 25px rgba(252, 238, 10, 0.3);
-            color: #fcee0a;
-        }
-
-        .news-card {
-            background-color: #13141c;
-            padding: 20px;
-            border-radius: 6px;
-            transition: all 0.4s ease;
-        }
-
-        .news-card span {
-            font-size: 0.75rem;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 8px;
-            padding: 2px 8px;
-            border-radius: 3px;
-            background-color: rgba(0,0,0,0.4);
-        }
-
-        .news-card h4 {
-            margin: 5px 0;
-            font-size: 1.15rem;
-            color: #ffffff;
-        }
-
-        .news-card p {
-            color: #a0a5bc;
-            font-size: 0.88rem;
-            margin: 8px 0 0 0;
-        }
-
-        .news-vlr {
-            border: 2px solid #ff4655;
-        }
-
-        .news-vlr:hover {
-            background-color: #260517;
-            border-color: #b026ff;
-            transform: translateY(-5px);
-        }
-
-        .news-eld {
-            border: 2px solid #fcee0a;
-        }
-
-        .news-eld:hover {
-            background-color: #2b1102;
-            border-color: #ff6c00;
-            transform: translateY(-5px);
-        }
-
-        .news-wr {
-            border: 2px solid #00f2fe;
-        }
-
-        .news-wr:hover {
-            background-color: #032111;
-            border-color: #39e346;
-            transform: translateY(-5px);
-        }
-
-        .social-card {
-            background-color: #15161e;
-            border: 1px solid #222533;
-            text-align: center;
-            padding: 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            display: block;
-            transition: all 0.3s ease;
-        }
-
-        .social-card h4 {
-            font-size: 1.2rem;
-            margin: 0;
-        }
-
-        .social-card p {
-            font-size: 0.8rem;
-            color: #8e92a5;
-            margin: 5px 0 0 0;
-        }
-
-        .social-discord:hover {
-            border-color: #5865F2;
-            background-color: #0f1124;
-            box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
-            transform: translateY(-3px);
-        }
-
-        .social-discord h4 {
-            color: #5865F2;
-        }
-
-        .social-youtube:hover {
-            border-color: #ff0000;
-            background-color: #260303;
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
-            transform: translateY(-3px);
-        }
-
-        .social-youtube h4 {
-            color: #ff0000;
-        }
-
-        .social-twitch:hover {
-            border-color: #9146FF;
-            background-color: #140b24;
-            box-shadow: 0 0 20px rgba(145, 70, 255, 0.4);
-            transform: translateY(-3px);
-        }
-
-        .social-twitch h4 {
-            color: #9146FF;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        footer {
-            background-color: #090a0d;
-            border-top: 2px solid #222533;
-            padding: 40px 20px;
-            margin-top: 80px;
-            text-align: center;
-            font-size: 0.9rem;
-            color: #53576b;
-        }
-
-        footer .footer-brand {
-            color: #00f2fe;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-    </style>
+    <title>RAPINA HUB GX</title>
 </head>
-<body>
+<body style="margin: 0; padding: 0; background-color: #12131a; color: #ffffff; font-family: Arial, sans-serif;">
 
-    <div class="server-status-bar">
-        <div class="status-item"><div class="status-dot"></div> STEAM: <span class="status-ping">15ms</span></div>
-        <div class="status-item"><div class="status-dot"></div> RIOT GAMES: <span class="status-ping">9ms</span></div>
-        <div class="status-item"><div class="status-dot"></div> EPIC GAMES: <span class="status-ping">22ms</span></div>
-        <div class="status-item"><div class="status-dot"></div> PSN NETWORK: <span class="status-ping">28ms</span></div>
+    <div style="background-color: #0d0e12; padding: 12px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; border-bottom: 1px solid #1c1e29; font-size: 0.85rem;">
+        <div style="display: flex; align-items: center; gap: 8px; color: #8e92a5;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #39e346; box-shadow: 0 0 8px #39e346;"></div>
+            STEAM: <span style="color: #4ae2df; font-weight: bold;">15ms</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; color: #8e92a5;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #39e346; box-shadow: 0 0 8px #39e346;"></div>
+            RIOT GAMES: <span style="color: #4ae2df; font-weight: bold;">9ms</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; color: #8e92a5;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #39e346; box-shadow: 0 0 8px #39e346;"></div>
+            EPIC GAMES: <span style="color: #4ae2df; font-weight: bold;">22ms</span>
+        </div>
     </div>
 
-    <header>
-        <h1>RAPINA HUB <span>GX</span></h1>
-        <p>No voo do predador: O radar dos melhores jogos de Mobile e PC</p>
+    <header style="text-align: center; padding: 50px 20px 30px; background-color: #090a0d; border-bottom: 2px solid #222533;">
+        <h1 style="font-size: 3.5rem; margin: 0; color: #00f2fe; text-shadow: 0 0 15px rgba(0, 242, 254, 0.3); letter-spacing: 2px;">
+            RAPINA HUB <span style="color: #ff4655; text-shadow: 0 0 15px rgba(255, 70, 85, 0.3);">GX</span>
+        </h1>
+        <p style="color: #4ae2df; margin-top: 10px; font-size: 1.2rem; font-weight: bold; letter-spacing: 1px;">
+            No voo do predador: O radar dos melhores jogos de Mobile e PC
+        </p>
         
-        <div class="filter-container">
-            <button class="btn-filter active" data-filter="all">Ver Tudo</button>
-            <button class="btn-filter" data-filter="mobile">Mobile</button>
-            <button class="btn-filter" data-filter="pc">PC</button>
+        <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px; flex-wrap: wrap;">
+            <button onclick="filtrarTodos()" class="btn-active" style="background: #0d0e12; border: 2px solid #fcee0a; color: #fcee0a; padding: 10px 20px; font-weight: bold; text-transform: uppercase; font-size: 0.85rem; border-radius: 4px; cursor: pointer; box-shadow: 0 0 15px rgba(252, 238, 10, 0.3);">Ver Tudo</button>
+            <button onclick="filtrarPC()" style="background: #0d0e12; border: 2px solid #222533; color: #8e92a5; padding: 10px 20px; font-weight: bold; text-transform: uppercase; font-size: 0.85rem; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;">Plataforma PC</button>
+            <button onclick="filtrarMobile()" style="background: #0d0e12; border: 2px solid #222533; color: #8e92a5; padding: 10px 20px; font-weight: bold; text-transform: uppercase; font-size: 0.85rem; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;">Plataforma Mobile</button>
         </div>
     </header>
 
-    <div class="container">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 20px;">
         
-        <div id="sec-mobile">
-            <div class="section-title title-mobile">TOP 3 JOGOS DE CELULAR</div>
-            <div class="grid">
-                <div class="card-gx card-genshin">
+        <!-- SEÇÃO MOBILE -->
+        <div id="mobile-section">
+            <div style="font-size: 1.4rem; margin-top: 40px; margin-bottom: 30px; padding: 12px 25px; display: inline-block; border-radius: 4px; font-weight: bold; background-color: #4ae2df; color: #090a0d; box-shadow: 0 0 20px rgba(74, 226, 223, 0.3);">
+                TOP 3 JOGOS DE CELULAR
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div style="background-color: #1a1c24; border-radius: 8px; padding: 25px; border: 2px solid #222533; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#4ae2df'; this.style.backgroundColor='#0c2b2a'; this.style.boxShadow='0 0 25px rgba(74, 226, 223, 0.3)'; this.style.color='#4ae2df';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#222533'; this.style.backgroundColor='#1a1c24'; this.style.boxShadow='none'; this.style.color='#ffffff';">
                     <div>
-                        <h3>1. Genshin Impact</h3>
-                        <p>RPG de ação de mundo aberto impressionante, com gráficos de console direto na tela do seu celular.</p>
+                        <h3 style="font-size: 1.4rem; margin-top: 0; margin-bottom: 12px;">1. Genshin Impact</h3>
+                        <p style="font-size: 0.95rem; line-height: 1.5; margin: 0;">RPG de ação de mundo aberto impressionante, com gráficos de console direto na tela do seu celular.</p>
                     </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.miHoYo.GenshinImpact" target="_blank" class="btn-download">⚡ Baixar</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.miHoYo.GenshinImpact" target="_blank" style="display: block; text-align: center; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; padding: 12px; margin-top: 15px; border-radius: 4px; background: #050508; border: 1px solid #222; color: #666; transition: all 0.3s ease;">⚡ Baixar</a>
                 </div>
-                <div class="card-gx card-wildrift">
+
+                <div style="background-color: #1a1c24; border-radius: 8px; padding: 25px; border: 2px solid #222533; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#c8aa6e'; this.style.backgroundColor='#241e14'; this.style.boxShadow='0 0 25px rgba(200, 170, 110, 0.3)'; this.style.color='#c8aa6e';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#222533'; this.style.backgroundColor='#1a1c24'; this.style.boxShadow='none'; this.style.color='#ffffff';">
                     <div>
-                        <h3>2. Wild Rift</h3>
-                        <p>O League of Legends oficial adaptado para mobile. Muito competitivo, rápido e com comandos precisos.</p>
+                        <h3 style="font-size: 1.4rem; margin-top: 0; margin-bottom: 12px;">2. Wild Rift</h3>
+                        <p style="font-size: 0.95rem; line-height: 1.5; margin: 0;">O League of Legends oficial adaptado para mobile. Muito competitivo, rápido e com comandos precisos.</p>
                     </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.riotgames.league.wildrift" target="_blank" class="btn-download">⚡ Baixar</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.riotgames.league.wildrift" target="_blank" style="display: block; text-align: center; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; padding: 12px; margin-top: 15px; border-radius: 4px; background: #050508; border: 1px solid #222; color: #666; transition: all 0.3s ease;">⚡ Baixar</a>
                 </div>
-                <div class="card-gx card-cod">
+
+                <div style="background-color: #1a1c24; border-radius: 8px; padding: 25px; border: 2px solid #222533; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#f3a41d'; this.style.backgroundColor='#2b1d05'; this.style.boxShadow='0 0 25px rgba(243, 164, 29, 0.3)'; this.style.color='#f3a41d';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#222533'; this.style.backgroundColor='#1a1c24'; this.style.boxShadow='none'; this.style.color='#ffffff';">
                     <div>
-                        <h3>3. COD: Mobile</h3>
-                        <p>A experiência definitiva de tiro em primeira pessoa para celular. Modos clássicos e Battle Royale.</p>
+                        <h3 style="font-size: 1.4rem; margin-top: 0; margin-bottom: 12px;">3. COD: Mobile</h3>
+                        <p style="font-size: 0.95rem; line-height: 1.5; margin: 0;">A experiência definitiva de tiro em primeira pessoa para celular. Modos clássicos e Battle Royale.</p>
                     </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter" target="_blank" class="btn-download">⚡ Baixar</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter" target="_blank" style="display: block; text-align: center; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; padding: 12px; margin-top: 15px; border-radius: 4px; background: #050508; border: 1px solid #222; color: #666; transition: all 0.3s ease;">⚡ Baixar</a>
                 </div>
             </div>
         </div>
 
-        <div id="sec-pc">
-            <div class="section-title title-pc">TOP 3 JOGOS DE PC</div>
-            <div class="grid">
-                <div class="card-gx card-elden">
+        <!-- SEÇÃO PC -->
+        <div id="pc-section">
+            <div style="font-size: 1.4rem; margin-top: 40px; margin-bottom: 30px; padding: 12px 25px; display: inline-block; border-radius: 4px; font-weight: bold; background-color: #ff4655; color: #ffffff; box-shadow: 0 0 20px rgba(255, 70, 85, 0.3);">
+                TOP 3 JOGOS DE PC
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div style="background-color: #1a1c24; border-radius: 8px; padding: 25px; border: 2px solid #222533; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#e5c060'; this.style.backgroundColor='#292211'; this.style.boxShadow='0 0 25px rgba(229, 192, 96, 0.3)'; this.style.color='#e5c060';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#222533'; this.style.backgroundColor='#1a1c24'; this.style.boxShadow='none'; this.style.color='#ffffff';">
                     <div>
-                        <h3>1. Elden Ring</h3>
-                        <p>O melhor RPG de mundo aberto dos últimos anos. Extremamente desafiador e com uma ambientação fantástica.</p>
+                        <h3 style="font-size: 1.4rem; margin-top: 0; margin-bottom: 12px;">1. Elden Ring</h3>
+                        <p style="font-size: 0.95rem; line-height: 1.5; margin: 0;">O melhor RPG de mundo aberto dos últimos anos. Extremamente desafiador e com uma ambientação fantástica.</p>
                     </div>
-                    <a href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" class="btn-download">⚡ Download</a>
+                    <a href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" style="display: block; text-align: center; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; padding: 12px; margin-top: 15px; border-radius: 4px; background: #050508; border: 1px solid #222; color: #666; transition: all 0.3s ease;">⚡ Download</a>
                 </div>
-                <div class="card-gx card-valorant">
+
+                <div style="background-color: #1a1c24; border-radius: 8px; padding: 25px; border: 2px solid #222533; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#ff4655'; this.style.backgroundColor='#2d0b0f'; this.style.boxShadow='0 0 25px rgba(255, 70, 85, 0.4)'; this.style.color='#ff4655';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#222533'; this.style.backgroundColor='#1a1c24'; this.style.boxShadow='none'; this.style.color='#ffffff';">
                     <div>
-                        <h3>2. Valorant</h3>
-                        <p>FPS tático competitivo da Riot Games. Focado em precisão de tiro e uso estratégico de habilidades.</p>
+                        <h3 style="font-size: 1.4rem; margin-top: 0; margin-bottom: 12px;">2. Valorant</h3>
+                        <p style="font-size: 0.95rem; line-height: 1.5; margin: 0;">FPS tático competitivo da Riot Games. Focado em precisão de tiro e uso estratégico de habilidades.</p>
                     </div>
-                    <a href="https://playvalorant.com/" target="_blank" class="btn-download">⚡ Download</a>
+                    <a href="https://playvalorant.com/" target="_blank" style="display: block; text-align: center; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; padding: 12px; margin-top: 15px; border-radius: 4px; background: #050508; border: 1px solid #222; color: #666; transition: all 0.3s ease;">⚡ Download</a>
                 </div>
-                <div class="card-gx card-cyberpunk">
+
+                <div style="background-color: #1a1c24; border-radius: 8px; padding: 25px; border: 2px solid #222533; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#fcee0a'; this.style.backgroundColor='#2b2902'; this.style.boxShadow='0 0 25px rgba(252, 238, 10, 0.3)'; this.style.color='#fcee0a';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#222533'; this.style.backgroundColor='#1a1c24'; this.style.boxShadow='none'; this.style.color='#ffffff';">
                     <div>
-                        <h3>3. Cyberpunk 2077</h3>
-                        <p>Uma imersão visual e narrativa incrível dentro de Night City. Gráficos de última geração rodando no PC.</p>
+                        <h3 style="font-size: 1.4rem; margin-top: 0; margin-bottom: 12px;">3. Cyberpunk 2077</h3>
+                        <p style="font-size: 0.95rem; line-height: 1.5; margin: 0;">Uma imersão visual e narrativa incrível dentro de Night City. Gráficos de última geração rodando no PC.</p>
                     </div>
-                    <a href="https://www.cyberpunk.net/" target="_blank" class="btn-download">⚡ Download</a>
+                    <a href="https://www.cyberpunk.net/" target="_blank" style="display: block; text-align: center; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; padding: 12px; margin-top: 15px; border-radius: 4px; background: #050508; border: 1px solid #222; color: #666; transition: all 0.3s ease;">⚡ Download</a>
                 </div>
             </div>
         </div>
 
-        <div class="section-title title-news">⚡ ÚLTIMOS DROPS MUNDIAIS</div>
-        <div class="grid">
-            <div class="news-card news-vlr">
-                <span>#PATCH-NOTE</span>
-                <h4>Valorant recebe novo Agente</h4>
-                <p>Novo agente tático com mecânicas inovadoras chegando na próxima semana.</p>
+        <!-- NOTÍCIAS -->
+        <div style="font-size: 1.4rem; margin-top: 40px; margin-bottom: 30px; padding: 12px 25px; display: inline-block; border-radius: 4px; font-weight: 900; background-color: #fcee0a; color: #000; box-shadow: 0 0 25px rgba(252, 238, 10, 0.4);">
+            ⚡ ÚLTIMOS DROPS MUNDIAIS
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            <div style="background-color: #13141c; padding: 20px; border-radius: 6px; border: 2px solid #ff4655; transition: all 0.4s ease;" onmouseover="this.style.backgroundColor='#260517'; this.style.borderColor='#b026ff'; this.style.transform='translateY(-5px) scale(1.02)';" onmouseout="this.style.backgroundColor='#13141c'; this.style.borderColor='#ff4655'; this.style.transform='translateY(0) scale(1)';">
+                <span style="font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 3px; background-color: rgba(0,0,0,0.4); color: #ff4655; border: 1px solid rgba(255, 70, 85, 0.3);">#PATCH-NOTE</span>
+                <h4 style="margin: 5px 0; font-size: 1.15rem; color: #ffffff;">Valorant recebe novo Agente</h4>
+                <p style="color: #a0a5bc; font-size: 0.88rem; margin: 8px 0 0 0;">Novo agente tático com mecânicas inovadoras chegando na próxima semana.</p>
             </div>
-            <div class="news-card news-eld">
-                <span>#DLC-DROP</span>
-                <h4>Elden Ring quebrando recordes</h4>
-                <p>A nova expansão massiva é aclamada como um dos maiores eventos dos RPGs.</p>
+
+            <div style="background-color: #13141c; padding: 20px; border-radius: 6px; border: 2px solid #fcee0a; transition: all 0.4s ease;" onmouseover="this.style.backgroundColor='#2b1102'; this.style.borderColor='#ff6c00'; this.style.transform='translateY(-5px) scale(1.02)';" onmouseout="this.style.backgroundColor='#13141c'; this.style.borderColor='#fcee0a'; this.style.transform='translateY(0) scale(1)';">
+                <span style="font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 3px; background-color: rgba(0,0,0,0.4); color: #fcee0a; border: 1px solid rgba(252, 238, 10, 0.3);">#DLC-DROP</span>
+                <h4 style="margin: 5px 0; font-size: 1.15rem; color: #ffffff;">Elden Ring quebrando recordes</h4>
+                <p style="color: #a0a5bc; font-size: 0.88rem; margin: 8px 0 0 0;">A nova expansão massiva é aclamada como um dos maiores eventos dos RPGs.</p>
             </div>
-            <div class="news-card news-wr">
-                <span>#ESPORTS</span>
-                <h4>Wild Rift campeonato no Brasil</h4>
-                <p>Qualificatórias presenciais começam em São Paulo com premiação milionária.</p>
+
+            <div style="background-color: #13141c; padding: 20px; border-radius: 6px; border: 2px solid #00f2fe; transition: all 0.4s ease;" onmouseover="this.style.backgroundColor='#032111'; this.style.borderColor='#39e346'; this.style.transform='translateY(-5px) scale(1.02)';" onmouseout="this.style.backgroundColor='#13141c'; this.style.borderColor='#00f2fe'; this.style.transform='translateY(0) scale(1)';">
+                <span style="font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 3px; background-color: rgba(0,0,0,0.4); color: #00f2fe; border: 1px solid rgba(0, 242, 254, 0.3);">#ESPORTS</span>
+                <h4 style="margin: 5px 0; font-size: 1.15rem; color: #ffffff;">Wild Rift campeonato no Brasil</h4>
+                <p style="color: #a0a5bc; font-size: 0.88rem; margin: 8px 0 0 0;">Qualificatórias presenciais começam em São Paulo com premiação milionária.</p>
             </div>
         </div>
 
-        <div class="section-title title-social">SQUAD DA RAPINA</div>
-        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
-            <a href="https://discord.com" target="_blank" class="social-card social-discord">
-                <h4>👾 DISCORD</h4>
-                <p>Encontre seu duo agora</p>
+        <!-- COMUNIDADE -->
+        <div style="font-size: 1.4rem; margin-top: 40px; margin-bottom: 30px; padding: 12px 25px; display: inline-block; border-radius: 4px; font-weight: bold; background-color: #00f2fe; color: #000; box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);">
+            SQUAD DA RAPINA
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <a href="https://discord.com" target="_blank" style="background-color: #15161e; border: 1px solid #222533; text-align: center; padding: 20px; border-radius: 6px; text-decoration: none; display: block; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.borderColor='#5865F2'; this.style.backgroundColor='#0f1124'; this.style.boxShadow='0 0 20px rgba(88, 101, 242, 0.4)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='#222533'; this.style.backgroundColor='#15161e'; this.style.boxShadow='none'; this.style.transform='translateY(0)';">
+                <h4 style="margin: 0; font-size: 1.2rem; color: #5865F2;">👾 DISCORD</h4>
+                <p style="font-size: 0.8rem; color: #8e92a5; margin: 5px 0 0 0;">Encontre seu duo agora</p>
             </a>
-            <a href="https://youtube.com" target="_blank" class="social-card social-youtube">
-                <h4>▶️ YOUTUBE</h4>
-                <p>Gameplays e Reviews</p>
+
+            <a href="https://youtube.com" target="_blank" style="background-color: #15161e; border: 1px solid #222533; text-align: center; padding: 20px; border-radius: 6px; text-decoration: none; display: block; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.borderColor='#ff0000'; this.style.backgroundColor='#260303'; this.style.boxShadow='0 0 20px rgba(255, 0, 0, 0.4)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='#222533'; this.style.backgroundColor='#15161e'; this.style.boxShadow='none'; this.style.transform='translateY(0)';">
+                <h4 style="margin: 0; font-size: 1.2rem; color: #ff0000;">▶️ YOUTUBE</h4>
+                <p style="font-size: 0.8rem; color: #8e92a5; margin: 5px 0 0 0;">Gameplays e Reviews</p>
             </a>
-            <a href="https://twitch.tv" target="_blank" class="social-card social-twitch">
-                <h4>🔮 TWITCH</h4>
-                <p>Lives diárias do Squad</p>
+
+            <a href="https://twitch.tv" target="_blank" style="background-color: #15161e; border: 1px solid #222533; text-align: center; padding: 20px; border-radius: 6px; text-decoration: none; display: block; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.borderColor='#9146FF'; this.style.backgroundColor='#140b24'; this.style.boxShadow='0 0 20px rgba(145, 70, 255, 0.4)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='#222533'; this.style.backgroundColor='#15161e'; this.style.boxShadow='none'; this.style.transform='translateY(0)';">
+                <h4 style="margin: 0; font-size: 1.2rem; color: #9146FF;">🔮 TWITCH</h4>
+                <p style="font-size: 0.8rem; color: #8e92a5; margin: 5px 0 0 0;">Lives diárias do Squad</p>
             </a>
         </div>
-
     </div>
 
-    <footer>
-        <div class="footer-brand">RAPINA HUB GX © 2026</div>
-        <p>A toca definitiva para monitoramento de dados, downloads e estatísticas gamers.</p>
+    <footer style="background-color: #090a0d; border-top: 2px solid #222533; padding: 40px 20px; margin-top: 80px; text-align: center; font-size: 0.9rem; color: #53576b;">
+        <div style="color: #00f2fe; font-weight: bold; margin-bottom: 15px;">RAPINA HUB GX © 2026</div>
+        <p style="margin: 5px 0;">A toca definitiva para monitoramento de dados, downloads e estatísticas gamers.</p>
         <p style="font-size: 0.75rem; margin-top: 20px;">Desenvolvido sob o radar do predador.</p>
     </footer>
 
     <script>
-        const buttons = document.querySelectorAll('.btn-filter');
-        const secMobile = document.getElementById('sec-mobile');
-        const secPc = document.getElementById('sec-pc');
+        function filtrarTodos() {
+            document.getElementById('mobile-section').style.display = 'block';
+            document.getElementById('pc-section').style.display = 'block';
+        }
 
-        buttons.forEach(button => {
-            button.addEventListener('click', () => {
-                buttons.forEach(btn => btn.classList.remove('active'));
-                button.classList.add('active');
-                
-                const filter = button.getAttribute('data-filter');
-                
-                if(filter === 'mobile') {
-                    secMobile.classList.remove('hidden');
-                    secPc.classList.add('hidden');
-                } else if(filter === 'pc') {
-                    secMobile.classList.add('hidden');
-                    secPc.classList.remove('hidden');
-                } else {
-                    secMobile.classList.remove('hidden');
-                    secPc.classList.remove('hidden');
-                }
-            });
-        });
+        function filtrarPC() {
+            document.getElementById('mobile-section').style.display = 'none';
+            document.getElementById('pc-section').style.display = 'block';
+        }
+
+        function filtrarMobile() {
+            document.getElementById('mobile-section').style.display = 'block';
+            document.getElementById('pc-section').style.display = 'none';
+        }
     </script>
+
 </body>
 </html>
